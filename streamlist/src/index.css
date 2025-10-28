@@ -1,0 +1,175 @@
+/* ---------- Theme tokens ---------- */
+:root {
+  --brand: #3f51b5;
+  --brand-600: #3949ab;
+  --brand-700: #303f9f;
+
+  --ink: #1f2937;           /* text */
+  --ink-subtle: #374151;    /* sub text */
+  --bg: #ffffff;
+  --surface: #ffffff;
+
+  --border: #e5e7eb;
+  --border-strong: #cfd8e3;
+
+  --ring: #3b82f6;          /* focus ring color */
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--brand);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Page rhythm ---------- */
+section {
+  max-width: 860px;
+  margin: 2.5rem auto;
+  padding: 0 1.25rem;
+}
+
+h1 {
+  font-size: 3rem;
+  line-height: 1.1;
+  margin: 0 0 1rem;
+}
+
+p {
+  margin: 0 0 1.5rem;
+  color: var(--ink-subtle);
+}
+
+/* ---------- Form polish (Focus & Hover refinements) ---------- */
+label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: inline-block;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease, transform .06s ease;
+}
+
+/* Focus: subtle brand ring + border */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: var(--ring);
+  box-shadow:
+    0 0 0 3px rgba(59, 130, 246, 0.25),
+    var(--shadow);
+}
+
+/* Micro press feedback */
+input:active,
+select:active,
+textarea:active {
+  transform: translateY(0.5px);
+}
+
+/* ---------- Buttons ---------- */
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  border: none;
+  color: #fff;
+  background: var(--brand);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition:
+    background .15s ease,
+    transform .08s ease,
+    box-shadow .15s ease;
+}
+
+button:hover {
+  background: var(--brand-600);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(63, 81, 181, 0.25);
+}
+
+button:active {
+  background: var(--brand-700);
+  transform: translateY(0);
+  box-shadow: var(--shadow);
+}
+
+/* Material icon inside buttons */
+button .material-symbols-outlined {
+  font-size: 18px;
+}
+
+/* ---------- Footer ---------- */
+footer.app-footer {
+  margin-top: 3rem;
+  padding: 1.5rem 1.25rem;
+  border-top: 1px solid var(--border);
+  color: var(--ink-subtle);
+  background: var(--surface);
+}
+footer.app-footer .inner {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+footer.app-footer .muted {
+  opacity: .8;
+  font-size: .95rem;
+}
+footer.app-footer a {
+  color: var(--brand);
+  text-decoration: none;
+}
+footer.app-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Nav icon micro-motion (Fix #7) ---------- */
+/* Ensure your <nav> has class="nav" in Nav.jsx */
+.nav a .material-symbols-outlined {
+  transition: transform .15s ease, opacity .15s ease;
+  opacity: 0.9;
+}
+.nav a:hover .material-symbols-outlined {
+  transform: translateY(-1px);
+  opacity: 1;
+}
